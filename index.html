@@ -14,6 +14,39 @@
     <meta property="og:url" content="https://wwww-yl.github.io/yinshui-22/" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
+      /* photo-retry: 国内网络到 GitHub Pages 偶发连接重置，照片请求失败时自动重试 */
+      (function () {
+        var of = window.fetch;
+        if (!of) return;
+        window.fetch = function (input, init) {
+          var url = typeof input === "string" ? input : (input && input.url) || "";
+          if (!/assets\/photos\//.test(url)) return of.apply(window, arguments);
+          var tries = 0;
+          function once(skipSignal) {
+            var opt = init;
+            if (skipSignal && init && init.signal) {
+              opt = {};
+              for (var k in init) if (k !== "signal") opt[k] = init[k];
+            }
+            return of.call(window, input, opt);
+          }
+          function attempt(skipSignal) {
+            return once(skipSignal).then(function (r) {
+              if (r && r.ok) return r;
+              if (tries >= 3) return r;
+              tries++;
+              return new Promise(function (res) { setTimeout(res, 700 * tries); }).then(function () { return attempt(true); });
+            }, function (err) {
+              if (tries >= 3) throw err;
+              tries++;
+              return new Promise(function (res) { setTimeout(res, 700 * tries); }).then(function () { return attempt(true); });
+            });
+          }
+          return attempt(false);
+        };
+      })();
+    </script>
+    <script>
       (function () {
         var P = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
         if (!P || P.showModal) return;
