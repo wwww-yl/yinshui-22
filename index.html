@@ -13,33 +13,45 @@
     <meta property="og:image" content="https://wwww-yl.github.io/yinshui-22/assets/photos/01.jpg" />
     <meta property="og:url" content="https://wwww-yl.github.io/yinshui-22/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      /* photo-retry: 国内网络到 GitHub Pages 偶发连接重置，照片请求失败时自动重试 */
+        <script>
+      /* photo-cdn: 照片优先走 jsDelivr（国内明显更快），失败自动回退 github.io 并重试 */
       (function () {
         var of = window.fetch;
         if (!of) return;
+        var CDN = "https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/";
+        function withTimeout(p, ms) {
+          return new Promise(function (resolve, reject) {
+            var done = false;
+            var t = setTimeout(function () { if (!done) { done = true; reject(new Error("timeout")); } }, ms);
+            p.then(function (v) { if (!done) { done = true; clearTimeout(t); resolve(v); } },
+                   function (e) { if (!done) { done = true; clearTimeout(t); reject(e); } });
+          });
+        }
         window.fetch = function (input, init) {
           var url = typeof input === "string" ? input : (input && input.url) || "";
-          if (!/assets\/photos\//.test(url)) return of.apply(window, arguments);
-          var tries = 0;
-          function once(skipSignal) {
+          var m = url.match(/(assets\/photos\/[^?#]+)/);
+          if (!m) return of.apply(window, arguments);
+          var rel = m[1];
+          var targets = [CDN + rel, rel];
+          var i = 0, tries = 0;
+          function once(target, skipSignal) {
             var opt = init;
             if (skipSignal && init && init.signal) {
               opt = {};
               for (var k in init) if (k !== "signal") opt[k] = init[k];
             }
-            return of.call(window, input, opt);
+            return of.call(window, target, opt);
           }
           function attempt(skipSignal) {
-            return once(skipSignal).then(function (r) {
+            var target = targets[Math.min(i, targets.length - 1)];
+            return withTimeout(once(target, skipSignal), 8000).then(function (r) {
               if (r && r.ok) return r;
-              if (tries >= 3) return r;
-              tries++;
-              return new Promise(function (res) { setTimeout(res, 700 * tries); }).then(function () { return attempt(true); });
+              throw new Error("bad status");
             }, function (err) {
               if (tries >= 3) throw err;
               tries++;
-              return new Promise(function (res) { setTimeout(res, 700 * tries); }).then(function () { return attempt(true); });
+              if (i < targets.length - 1) i++;
+              return new Promise(function (res) { setTimeout(res, 400); }).then(function () { return attempt(true); });
             });
           }
           return attempt(false);
@@ -74,11 +86,11 @@
     <script type="module" crossorigin src="./assets/index-I4lzqDHl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/animation-BFpFlt3B.js">
     <link rel="modulepreload" crossorigin href="./assets/three-BoOhnnuY.js">
-    <link rel="prefetch" as="image" href="./assets/photos/01.jpg">
-    <link rel="prefetch" as="image" href="./assets/photos/02.jpg">
-    <link rel="prefetch" as="image" href="./assets/photos/03.jpg">
-    <link rel="prefetch" as="image" href="./assets/photos/04.jpg">
-    <link rel="prefetch" as="image" href="./assets/photos/05.jpg">
+    <link rel="prefetch" as="image" href="https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/assets/photos/01.jpg">
+    <link rel="prefetch" as="image" href="https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/assets/photos/02.jpg">
+    <link rel="prefetch" as="image" href="https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/assets/photos/03.jpg">
+    <link rel="prefetch" as="image" href="https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/assets/photos/04.jpg">
+    <link rel="prefetch" as="image" href="https://cdn.jsdelivr.net/gh/wwww-yl/yinshui-22@main/assets/photos/05.jpg">
     <link rel="stylesheet" crossorigin href="./assets/index-BZMULEGk.css">
   </head>
   <body>
