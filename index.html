@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050b17'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='22' fill='%23e6c38a'%3E✦%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="给尹水的22岁生日礼物。一场关于星尘、回忆和新旅程的互动。" />
+    <title>LEVEL UP · 22 — 尹水，生日快乐</title>
+    <script>
+      (function () {
+        var P = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
+        if (!P || P.showModal) return;
+        function openIt(d) {
+          if (d.hasAttribute("open")) return;
+          d.setAttribute("open", "");
+          d.style.position = "fixed";
+          d.style.top = "0"; d.style.left = "0"; d.style.right = "0"; d.style.bottom = "0";
+          d.style.margin = "auto"; d.style.zIndex = "9999";
+          document.documentElement.style.overflow = "hidden";
+          d.dispatchEvent(new Event("toggle"));
+        }
+        P.showModal = function () { openIt(this); };
+        P.show = function () { openIt(this); };
+        P.close = function (v) {
+          if (!this.hasAttribute("open")) return;
+          this.removeAttribute("open");
+          this.style.position = "";
+          document.documentElement.style.overflow = "";
+          if (v !== undefined) this.returnValue = v;
+          this.dispatchEvent(new Event("close"));
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-I4lzqDHl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/animation-BFpFlt3B.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-BoOhnnuY.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BZMULEGk.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#experience">跳到生日体验</a>
+    <canvas id="universe" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="site-header">
+      <a href="#" id="home" aria-label="返回生日首页"><span data-title>LEVEL UP</span><span class="brand-dot">·</span><span data-age>22</span></a>
+      <nav aria-label="体验设置">
+        <button id="quality" class="quiet-button" type="button" aria-pressed="false">轻量模式</button>
+        <button id="motion" class="icon-button" type="button" aria-label="暂停环境动画" aria-pressed="false"><span class="motion-symbol" aria-hidden="true"></span></button>
+        <button id="music" class="icon-button music-button" type="button" aria-label="开启音乐" aria-pressed="false"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      </nav>
+    </header>
+    <main id="experience" data-scene="intro" tabindex="-1">
+      <section id="intro" class="scene intro active" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <p class="eyebrow">一份来自地球的生日礼物</p>
+          <h1 id="intro-title"><span data-title>LEVEL UP</span><span class="intro-age" data-age>22</span></h1>
+          <p class="intro-name"><span data-name>尹水</span>，新的人生副本已开启。</p>
+        </div>
+        <div class="intro-bottom">
+          <p id="boot-status" class="system-status" aria-live="polite">正在连接生日服务器……</p>
+          <button class="primary-button" id="enter" type="button">开启专属生日空间</button>
+          <p class="small-note">戴上耳机，给自己几分钟。</p>
+        </div>
+      </section>
+      <section id="cake" class="scene" aria-labelledby="cake-title" hidden>
+        <div class="scene-heading"><p class="eyebrow">宇宙为你亮了一次灯</p><h2 id="cake-title"><span data-age>22</span> 岁，生日快乐。</h2><p>这一刻，星光都属于你。</p></div>
+        <div class="scene-bottom"><p class="gesture-hint">轻轻拖动旋转 · 双指缩放 · 点一下星尘</p><button id="explore" class="primary-button" type="button">探索记忆宇宙</button></div>
+      </section>
+      <section id="memories" class="scene" aria-labelledby="memories-title" hidden>
+        <div class="scene-heading"><p class="eyebrow">一些闪闪发光的日子</p><h2 id="memories-title">回忆，自带引力。</h2><p>点开一颗星，看看我们的故事。</p></div>
+        <div class="scene-bottom"><div id="photo-shortcuts" class="photo-shortcuts" aria-label="选择回忆照片"></div><button id="to-wish" class="primary-button" type="button">开启生日许愿</button></div>
+      </section>
+      <section id="wish" class="scene" aria-labelledby="wish-title" hidden>
+        <div class="scene-heading"><p class="eyebrow">给明天一个小小的暗号</p><h2 id="wish-title">许一个愿望吧。</h2><p id="wish-instruction" aria-live="polite">闭上眼睛，把愿望留给自己。</p></div>
+        <div class="scene-bottom wish-bottom"><button id="hold-wish" class="wish-button" type="button" aria-label="按住三秒许愿，松开可重新开始"><span class="wish-track" aria-hidden="true"></span><span id="wish-count">按住许愿</span></button><p id="hold-help" class="small-note">长按 3 秒，点亮新的可能。键盘可按住空格。</p></div>
+      </section>
+      <section id="finale" class="scene" aria-labelledby="finale-title" hidden>
+        <div class="finale-heading"><p class="eyebrow">下一程，继续发光</p><h2 id="finale-title"><span data-name>尹水</span>，生日快乐。</h2></div>
+        <div class="letter" id="letter"></div>
+        <div class="scene-bottom"><p class="small-note">点一下夜空，再放一朵烟花。</p><button id="to-card" class="primary-button" type="button">领取我的生日成就</button></div>
+      </section>
+      <section id="achievement" class="scene achievement-scene" aria-labelledby="achievement-title" hidden>
+        <article class="achievement-card" id="achievement-card">
+          <div class="card-top"><p>ACHIEVEMENT UNLOCKED</p><span class="card-star" aria-hidden="true">✦</span></div>
+          <button id="secret" class="secret-title" type="button" aria-label="生日成就标题，连续点击五次有惊喜"><h2 id="achievement-title"><span data-age>22</span> 岁限定成就</h2></button>
+          <p class="card-person"><span data-name>尹水</span><span>下一程，继续精彩。</span></p>
+          <div class="card-level"><span>LV.</span><strong data-age>22</strong><span class="level-caption">新副本<br>已解锁</span></div>
+          <dl><div><dt>快乐指数</dt><dd>MAX</dd></div><div><dt>财富潜力</dt><dd>∞</dd></div><div><dt>帅气程度</dt><dd>已溢出</dd></div><div><dt>兄弟羁绊</dt><dd>永久有效</dd></div></dl>
+          <p class="card-footer">愿你前路坦荡，快乐不打折。</p>
+        </article>
+        <div class="card-actions"><button id="save-card" class="primary-button" type="button">保存生日成就卡</button><div class="secondary-actions"><button id="replay" type="button">再看一次</button><span aria-hidden="true">·</span><button id="back-memories" type="button">回到记忆宇宙</button></div></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span id="footer-name">FOR 尹水</span><span id="chapter-label" role="status" aria-live="polite">新旅程的起点</span><span class="date" id="birthday-date">11.29</span></footer>
+    <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption"><button class="dialog-close" id="close-photo" type="button" aria-label="关闭照片">×</button><img id="photo-full" alt="" width="600" height="760" /><p id="photo-placeholder-note" class="small-note" hidden>照片位置已预留，等一张属于你们的回忆。</p><p id="photo-caption"></p><div class="photo-navigation"><button id="prev-photo" type="button" aria-label="上一张照片">上一张</button><span id="photo-counter"></span><button id="next-photo" type="button" aria-label="下一张照片">下一张</button></div></dialog>
+    <dialog id="save-dialog" class="save-dialog" aria-labelledby="save-title"><button id="close-save" class="dialog-close" type="button" aria-label="关闭保存预览">×</button><h2 id="save-title">把这一刻，留在相册。</h2><img id="card-image" alt="生日成就卡预览，可长按保存" width="1080" height="1480" /><p>微信里可长按图片保存到相册。</p><a id="download-card" class="primary-button" download="生日成就卡.png">下载图片</a></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="no-script">生日快乐！愿你前路坦荡，万事顺遂，快乐不打折。启用 JavaScript 可开启互动生日礼物。</div></noscript>
+  </body>
+</html>

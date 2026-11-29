@@ -1,0 +1,5 @@
+GSAP 3.15.1
+Copyright 2008-2026, GreenSock. All rights reserved.
+Subject to the GSAP standard license at https://gsap.com/standard-license
+
+The GSAP timeline skill and the GSAP runtime have their own licenses.
